@@ -66,3 +66,44 @@ document.addEventListener('DOMContentLoaded', function () {
         pcCheck.addEventListener('change', setSlide);
     });
 });
+
+
+/**
+ * Main scroll interaction
+ * - 화면 진입 시 Fade-up
+ * - 한 번 등장하면 다시 숨기지 않음
+ */
+
+const reduceMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+).matches;
+
+if (!reduceMotion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('motion-ready');
+}
+
+function initScrollReveal() {
+    const elements = document.querySelectorAll('.reveal');
+
+    if (!elements.length) return;
+
+    if (!document.documentElement.classList.contains('motion-ready')) {
+        elements.forEach(el => el.classList.add('is-visible'));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+        });
+    }, {
+        threshold: 0.1
+    });
+
+    elements.forEach(el => observer.observe(el));
+}
+
+document.addEventListener('DOMContentLoaded', initScrollReveal);

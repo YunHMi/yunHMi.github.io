@@ -1,293 +1,205 @@
+
 @charset "utf-8";
 
-/* common.css */
-
+/* =========================
+   01. VARIABLES
+========================= */
 :root {
-    --bg: #FFFCFF;
-    --black: #222222;
-    --card: #FFFFFF;
-    --point: #765276;
-    --point-light: #F4EEF5;
-    --white: #E8DDE9;
+    --bg: #F6F4F0;
+    --text: #171717;
+    --subText: #66615E;
+    --point: #F16B4D;
+    --line: #D9D5CF;
 
-    --header-bg: #f3f3f3;
+    --contentWidth: 1440px;
+    --sectionGap: 140px;
+    --motionEase: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* DARK MODE */
 html[data-theme="dark"] {
-    --bg: #18141A;
-    --black: #F7F2F7;
-    --card: #211B24;
-    --point: #B58AB5;
-    --point-light: #2A202C;
-    --white: #3A2C3D;
-
-    --header-bg: rgba(33, 27, 36, 0.82);
+    --bg: #171717;
+    --text: #F6F4F0;
+    --subText: #B8B8B8;
+    --point: #F16B4D;
+    --line: #444444;
 }
 
+/* =========================
+   02. BASE
+========================= */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
 
-/* ==================================================
-    전체 기본 스타일
-================================================== */
 body {
-    position: relative;
-    overflow-x: hidden;
+    margin: 0;
     background: var(--bg);
-    color: var(--black);
-    transition: background-color 0.35s ease, color 0.35s ease;
+    color: var(--text);
+    font-family: 'Pretendard', 'Inter', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    word-break: keep-all;
 }
 
-
-/* ==================================================
-    텍스트 드래그 컬러
-================================================== */
-::selection {
-    background: var(--point);
-    color: var(--card);
+*, *::before, *::after {
+    box-sizing: border-box;
 }
 
-
-/* ==================================================
-    스크롤바
-================================================== */
-body::-webkit-scrollbar {
-    width: 10px;
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
-body::-webkit-scrollbar-button {
-    background: none;
-    height: 0;
+button {
+    font: inherit;
 }
 
-body::-webkit-scrollbar-thumb {
-    background: var(--point-light);
-    border-radius: 10px;
+img {
+    max-width: 100%;
+    display: block;
 }
 
-
-/* ==================================================
-    공통 컬러 클래스
-================================================== */
-.project-card,
-.card {
-    background: var(--card);
-    color: var(--black);
-    border: 1px solid var(--white);
-    transition:
-        background-color 0.35s ease,
-        border-color 0.35s ease,
-        color 0.35s ease;
+/* =========================
+   03. COMMON LAYOUT
+========================= */
+.inner {
+    width: calc(100% - 96px);
+    max-width: var(--contentWidth);
+    margin: 0 auto;
 }
 
 .point {
     color: var(--point);
 }
 
-.point-bg {
-    background: var(--point-light);
+main > section:not(.mainVisual) {
+    padding: var(--sectionGap) 0;
+    border-top: 1px solid var(--line);
 }
 
-
-/* ==================================================
-    테마 변경 원형 확산 효과
-    - 버튼 클릭 위치를 기준으로 원형 배경이 퍼지는 효과
-================================================== */
-.themeOverlay {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 140vmax;
-    height: 140vmax;
-    border-radius: 50%;
-    background: var(--bg);
-    transform: translate(-50%, -50%) scale(0);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 99999;
+/* =========================
+   04. SECTION TITLE
+========================= */
+.sectionTitle {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
 }
 
-.themeOverlay.is-active {
-    animation: themeOverlay 0.7s ease forwards;
-}
-
-@keyframes themeOverlay {
-    0% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(0);
-    }
-
-    100% {
-        opacity: 0;
-        transform: translate(-50%, -50%) scale(1);
-    }
-}
-
-
-/* ==================================================
-    header
-================================================== */
-#header {
-    width: fit-content;
-    height: 50px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0 auto;
-    color: var(--black);
-    position: sticky;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 9999;
-}
-
-#header .header_bg {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: fit-content;
-    gap: 30px;
-    padding: 4px 20px;
-    border-radius: 18px;
-    background-color: var(--header-bg);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-}
-
-#header a {
-    color: var(--black);
-    transition: color 0.3s ease;
-}
-
-#header .rightBox {
-    display: flex;
-    align-items: center;
-    gap: 0 20px;
-}
-
-#header nav ul {
-    display: flex;
-    align-items: center;
-    gap: 0 30px;
-    font-size: 1.2rem;
-}
-
-@media (hover: hover) {
-    #header nav a:hover {
-        color: var(--point);
-    }
-}
-
-
-/* ==================================================
-    다크모드 toggle button
-    - 원형 버튼 하나 안에서 해 / 달 아이콘 전환
-    - light: 해 아이콘 노출
-    - dark: 달 아이콘 노출
-================================================== */
-.toggleBtn {
-    position: relative;
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-    border: 1px solid var(--white);
-    border-radius: 50%;
-    background: var(--card);
-    cursor: pointer;
-    overflow: hidden;
-    transition:
-        background-color 0.35s ease,
-        border-color 0.35s ease,
-        transform 0.25s ease;
-}
-
-/* header 안에서도 동일한 원형 버튼 유지 */
-#header .toggleBtn {
-    width: 42px;
-    height: 42px;
-    border: 1px solid var(--white);
-    border-radius: 50%;
-    background: var(--card);
-}
-
-/* button 기본 스타일 제거 */
-.toggleBtn {
-    appearance: none;
-    -webkit-appearance: none;
-    padding: 0;
-    font: inherit;
-}
-
-@media (hover: hover) {
-    .toggleBtn:hover {
-        transform: translateY(-2px);
-    }
-}
-
-.toggleMoon,
-.toggleSun {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 22px;
-    height: 22px;
-    transform: translate(-50%, -50%);
-    transition:
-        opacity 0.35s ease,
-        transform 0.35s ease;
-}
-
-/* 해 아이콘 */
-.toggleSun::before {
-    content: "☀";
+.sectionTitle > span {
     display: block;
-    font-size: 21px;
-    line-height: 22px;
-    color: var(--black);
-    text-align: center;
 }
 
-/* 달 아이콘 */
-.toggleMoon::before {
-    content: "☾";
-    display: block;
-    font-size: 23px;
-    line-height: 22px;
-    color: var(--black);
-    text-align: center;
-}
-
-/* 라이트 모드: 해 노출 */
-.toggleSun {
-    opacity: 1;
-    transform: translate(-50%, -50%) rotate(0deg) scale(1);
-}
-
-.toggleMoon {
-    opacity: 0;
-    transform: translate(-50%, -50%) rotate(-90deg) scale(0.5);
-}
-
-/* 다크 모드: 달 노출 */
-html[data-theme="dark"] .toggleSun {
-    opacity: 0;
-    transform: translate(-50%, -50%) rotate(90deg) scale(0.5);
-}
-
-html[data-theme="dark"] .toggleMoon {
-    opacity: 1;
-    transform: translate(-50%, -50%) rotate(0deg) scale(1);
-}
-
-
-/* footer */
-footer {
-    padding: 50px 0;
-    background: var(--point);
-    text-align: center;
-    font-size: 0.95rem;
-}
-
-footer > p {
-    color: var(--card);
+.sectionTitle > span:first-child {
+    font-size: 14px;
+    font-weight: 500;
     line-height: 1.5;
+    letter-spacing: 0.06em;
+}
+
+.sectionTitle > span:nth-child(2) {
+    margin-top: 20px;
+    font-size: clamp(42px, 5vw, 72px);
+}
+
+/* =========================
+   05. BUTTON
+========================= */
+.btnLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 16px 24px;
+    border: 1px solid var(--text);
+    border-radius: 50px;
+    background: var(--text);
+    color: var(--bg);
+    font-size: 15px;
+    font-weight: 500;
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.btnLink .arrow,
+.textLink .arrow {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.textLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid currentColor;
+    font-weight: 500;
+}
+
+@media (hover: hover) {
+    .btnLink:hover {
+        background: var(--point);
+        border-color: var(--point);
+        color: #fff;
+    }
+
+    .btnLink:hover .arrow,
+    .textLink:hover .arrow {
+        transform: translate(4px, -4px);
+    }
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--point);
+    outline-offset: 4px;
+}
+
+/* =========================
+   06. RESPONSIVE
+========================= */
+@media (max-width: 1024px) {
+    :root {
+        --sectionGap: 100px;
+    }
+
+    .inner {
+        width: calc(100% - 64px);
+    }
+}
+
+@media (max-width: 767px) {
+    :root {
+        --sectionGap: 80px;
+    }
+
+    .inner {
+        width: calc(100% - 40px);
+    }
+
+    .sectionTitle > span:first-child {
+        font-size: 12px;
+    }
+
+    .sectionTitle > span:nth-child(2) {
+        margin-top: 14px;
+        font-size: clamp(36px, 8vw, 48px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .btnLink,
+    .btnLink .arrow,
+    .textLink .arrow {
+        transition: none;
+    }
 }
