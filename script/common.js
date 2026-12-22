@@ -16,6 +16,8 @@ document.addEventListener('DOMContentLoaded', async function () {
     if (typeof setActiveMenu === 'function') {
         setActiveMenu();
     }
+
+    initScrollProgress();
 });
 
 
@@ -106,4 +108,26 @@ function initThemeMode() {
             overlay.classList.add('is-active');
         }
     });
+}
+
+
+// 스크롤 진행바
+function initScrollProgress() {
+    const progressBar = document.querySelector('#header .progressBar');
+
+    if (!progressBar) return;
+
+    function updateProgress() {
+        const scrollTop = window.scrollY;
+        const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+
+        progressBar.style.width = Math.min(100, Math.max(0, progress)) + '%';
+    }
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    window.addEventListener('load', updateProgress);
+
+    updateProgress();
 }
