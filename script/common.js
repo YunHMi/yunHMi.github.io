@@ -1,46 +1,49 @@
 // ==================================================
 // common.js
-// - header / footer 공통 파일 include
-// - include 완료 후 공통 기능 실행
+// - 공통 파일 include
 // - 라이트 / 다크 모드 전환
+// - 스크롤 진행바
+// - AOS 스크롤 애니메이션
 // ==================================================
 
+
+// 저장된 테마 먼저 적용
+document.documentElement.dataset.theme = getSavedTheme();
+
+
+// 공통 기능 초기화
 document.addEventListener('DOMContentLoaded', async function () {
-    // 1. header, footer 등 공통 파일 먼저 불러오기
+    // 공통 파일 불러오기
     await includeCommonFiles();
 
-    // 2.include 이후 실행
+    // 공통 기능 실행
     initThemeMode();
+    initScrollProgress();
+    initAos();
 
-    // 3. header/footer 로드 후 active 메뉴 실행
+    // 활성화 메뉴
     if (typeof setActiveMenu === 'function') {
         setActiveMenu();
     }
-
-    initScrollProgress();
 });
 
 
 // ==================================================
-// header, footer include
-// data-include 속성에 작성된 파일을 불러와 해당 영역에 삽입
+// header / footer include
 // ==================================================
 async function includeCommonFiles() {
     const elements = document.querySelectorAll('[data-include]');
 
-    // include 대상이 없으면 실행 중단
     if (!elements.length) return;
 
     for (const el of elements) {
         const file = el.getAttribute('data-include');
 
-        // data-include 값이 비어있는 경우 해당 요소만 건너뜀
         if (!file) continue;
 
         try {
             const res = await fetch(file);
 
-            // 파일을 정상적으로 불러온 경우 HTML 삽입
             if (res.ok) {
                 el.innerHTML = await res.text();
             } else {
@@ -54,69 +57,108 @@ async function includeCommonFiles() {
 
 
 // ==================================================
+// 저장된 테마 확인
+// ==================================================
+function getSavedTheme() {
+    try {
+        return localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+        return 'light';
+    }
+}
+
+
+// ==================================================
 // 라이트 / 다크 모드 전환
-// - html 태그에 data-theme 값을 변경하여 전체 컬러 변경
-// - localStorage에 선택한 테마 저장
-// - 새로고침 후에도 선택한 테마 유지
-// - 버튼 위치 기준으로 원형 확산 효과 실행
+// - 클릭 위치 기준 원형 확산
+// - 선택한 테마 저장
+// - 접근성 및 브라우저 호환성 대응
 // ==================================================
 function initThemeMode() {
     const html = document.documentElement;
     const themeBtn = document.querySelector('.toggleBtn');
-    const overlay = document.querySelector('.themeOverlay');
+    const currentTheme = html.dataset.theme;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    // 저장된 테마가 있으면 저장값 사용, 없으면 기본 light 사용
-    const savedTheme = localStorage.getItem('theme');
-    const currentTheme = savedTheme ? savedTheme : 'light';
-
-    // 페이지 진입 시 현재 테마 적용
-    html.setAttribute('data-theme', currentTheme);
-
-    // 테마 버튼이 없는 페이지에서는 테마 적용만 하고 종료
     if (!themeBtn) return;
 
-    // 접근성 속성 업데이트
+    let isChanging = false;
+
     themeBtn.setAttribute('aria-pressed', currentTheme === 'dark');
 
-    themeBtn.addEventListener('click', function () {
-        const nowTheme = html.getAttribute('data-theme');
-        const nextTheme = nowTheme === 'dark' ? 'light' : 'dark';
+    // 테마 적용
+    function applyTheme(theme) {
+        html.dataset.theme = theme;
+        themeBtn.setAttribute('aria-pressed', theme === 'dark');
 
-        // 원형 확산 효과가 있는 경우, 버튼 중앙에서 시작되도록 위치 설정
-        if (overlay) {
-            const rect = themeBtn.getBoundingClientRect();
+        try {
+            localStorage.setItem('theme', theme);
+        } catch (err) {
+            console.warn('테마 저장 실패:', err);
+        }
+    }
 
-            overlay.style.left = rect.left + rect.width / 2 + 'px';
-            overlay.style.top = rect.top + rect.height / 2 + 'px';
+    // 테마 버튼 클릭
+    themeBtn.addEventListener('click', async function (e) {
+        if (isChanging) return;
 
-            // 같은 애니메이션을 반복 실행하기 위한 초기화
-            overlay.classList.remove('is-active');
-            void overlay.offsetWidth;
+        const nextTheme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+
+        // 미지원 브라우저 및 모션 최소화 대응
+        if (!document.startViewTransition || reduceMotion.matches) {
+            applyTheme(nextTheme);
+            return;
         }
 
-        // 테마 변경
-        html.setAttribute('data-theme', nextTheme);
+        // 클릭 좌표 확인
+        const rect = themeBtn.getBoundingClientRect();
+        const x = e.detail > 0 ? e.clientX : rect.left + rect.width / 2;
+        const y = e.detail > 0 ? e.clientY : rect.top + rect.height / 2;
 
-        // 선택한 테마 저장
-        localStorage.setItem('theme', nextTheme);
+        // 화면 전체를 덮는 원의 반지름 계산
+        const radius = Math.hypot(
+            Math.max(x, window.innerWidth - x),
+            Math.max(y, window.innerHeight - y)
+        );
 
-        // 접근성 상태값 변경
-        themeBtn.setAttribute('aria-pressed', nextTheme === 'dark');
+        // 원형 확산 효과에 필요한 CSS 변수
+        html.style.setProperty('--themeX', `${x}px`);
+        html.style.setProperty('--themeY', `${y}px`);
+        html.style.setProperty('--themeRadius', `${radius}px`);
 
-        // 원형 확산 효과 실행
-        if (overlay) {
-            overlay.classList.add('is-active');
+        isChanging = true;
+        html.classList.add('is-theme-reveal');
+
+        // 테마 전환
+        try {
+            const transition = document.startViewTransition(function () {
+                applyTheme(nextTheme);
+            });
+
+            // 애니메이션이 생략되는 경우 대응
+            transition.ready.catch(function () {});
+
+            await transition.finished;
+
+        } catch {
+            applyTheme(nextTheme);
+        } finally {
+            html.classList.remove('is-theme-reveal');
+            isChanging = false;
         }
     });
 }
 
 
+// ==================================================
 // 스크롤 진행바
+// ==================================================
 function initScrollProgress() {
     const progressBar = document.querySelector('#header .progressBar');
 
     if (!progressBar) return;
 
+    // 스크롤 위치 계산
     function updateProgress() {
         const scrollTop = window.scrollY;
         const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -125,9 +167,36 @@ function initScrollProgress() {
         progressBar.style.width = Math.min(100, Math.max(0, progress)) + '%';
     }
 
+    // 스크롤 및 화면 크기 변경
     window.addEventListener('scroll', updateProgress, { passive: true });
     window.addEventListener('resize', updateProgress);
     window.addEventListener('load', updateProgress);
 
+    // 콘텐츠 높이 변경 감지
+    if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(updateProgress);
+
+        observer.observe(document.body);
+    }
+
+    // 최초 실행
     updateProgress();
+}
+
+
+// ==================================================
+// AOS 스크롤 애니메이션
+// ==================================================
+function initAos() {
+    if (typeof AOS === 'undefined') return;
+
+    AOS.init({
+        duration: 600,
+        easing: 'ease-out-cubic',
+        offset: 60,
+        once: true,
+        disable: function () {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        }
+    });
 }

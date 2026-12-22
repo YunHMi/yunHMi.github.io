@@ -1,14 +1,21 @@
 document.addEventListener('DOMContentLoaded', function () {
+    initYounSwiper();
+    initSkillAccordion();
+});
+
+
+/* 무한 슬라이드 */
+function initYounSwiper() {
     const swipers = document.querySelectorAll('.younSwiper');
     const pcCheck = window.matchMedia('(min-width: 769px)');
 
     swipers.forEach(function (swiper) {
         const wrap = swiper.querySelector('.younSwiper-wrap');
+
         if (!wrap) return;
 
         // 슬라이드 복제
         function cloneSlide() {
-            // 이미 복제된 슬라이드가 있으면 중복 복제 방지
             if (wrap.querySelector('.cloneSlide')) return;
 
             const slides = wrap.querySelectorAll('.younSwiper-slide:not(.cloneSlide)');
@@ -18,6 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 clone.classList.add('cloneSlide');
                 clone.setAttribute('aria-hidden', 'true');
+                clone.inert = true;
 
                 wrap.appendChild(clone);
             });
@@ -25,14 +33,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // 복제 슬라이드 제거
         function removeClone() {
-            const clones = wrap.querySelectorAll('.cloneSlide');
-
-            clones.forEach(function (clone) {
+            wrap.querySelectorAll('.cloneSlide').forEach(function (clone) {
                 clone.remove();
             });
         }
 
-        // 화면 사이즈에 따라 PC / 모바일 상태 변경
+        // PC / 모바일 상태 변경
         function setSlide() {
             swiper.classList.remove('pc', 'mo', 'stop');
 
@@ -45,14 +51,14 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        // PC에서 마우스 올리면 슬라이드 정지
+        // 마우스 호버 시 정지
         swiper.addEventListener('mouseenter', function () {
             if (!pcCheck.matches) return;
 
             swiper.classList.add('stop');
         });
 
-        // PC에서 마우스 벗어나면 슬라이드 재생
+        // 마우스 아웃 시 재생
         swiper.addEventListener('mouseleave', function () {
             if (!pcCheck.matches) return;
 
@@ -62,48 +68,105 @@ document.addEventListener('DOMContentLoaded', function () {
         // 최초 실행
         setSlide();
 
-        // PC / 모바일 전환 시 다시 세팅
+        // 화면 전환 시 재실행
         pcCheck.addEventListener('change', setSlide);
     });
-});
-
-
-/**
- * Main scroll interaction
- * - 화면 진입 시 Fade-up
- * - 한 번 등장하면 다시 숨기지 않음
- */
-
-const reduceMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-).matches;
-
-if (!reduceMotion && 'IntersectionObserver' in window) {
-    document.documentElement.classList.add('motion-ready');
 }
 
-function initScrollReveal() {
-    const elements = document.querySelectorAll('.reveal');
 
-    if (!elements.length) return;
+/* 스킬 아코디언 */
+function initSkillAccordion() {
+    const skillList = document.querySelector('.skills .skillList');
 
-    if (!document.documentElement.classList.contains('motion-ready')) {
-        elements.forEach(el => el.classList.add('is-visible'));
-        return;
+    if (!skillList) return;
+
+    const skillItems = skillList.querySelectorAll(':scope > li');
+    const animations = new WeakMap();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    // AOS 위치 갱신
+    function refreshAos() {
+        if (typeof AOS !== 'undefined') {
+            AOS.refresh();
+        }
     }
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
+    // 상세 영역 열기 및 닫기
+    function setSkillState(item, isOpen) {
+        const skillBtn = item.querySelector('.skillBtn');
+        const skillDetail = item.querySelector('.skillDetail');
 
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
+        const startHeight = skillDetail.getBoundingClientRect().height;
+        const startPadding = skillDetail.hidden ? '0px' : getComputedStyle(skillDetail).paddingBottom;
+        const prevAnimation = animations.get(skillDetail);
+
+        // 기존 애니메이션 중단
+        if (prevAnimation) {
+            prevAnimation.cancel();
+            animations.delete(skillDetail);
+        }
+
+        // 상태 변경
+        item.classList.toggle('active', isOpen);
+        skillBtn.setAttribute('aria-expanded', isOpen);
+        skillDetail.hidden = false;
+
+        const endHeight = isOpen ? skillDetail.getBoundingClientRect().height : 0;
+        const endPadding = isOpen ? getComputedStyle(skillDetail).paddingBottom : '0px';
+
+        // 모션 최소화
+        if (reduceMotion.matches || !skillDetail.animate) {
+            skillDetail.hidden = !isOpen;
+            refreshAos();
+            return;
+        }
+
+        // 높이 전환
+        const animation = skillDetail.animate([
+            {
+                height: `${startHeight}px`,
+                paddingBottom: startPadding
+            },
+            {
+                height: `${endHeight}px`,
+                paddingBottom: endPadding
+            }
+        ], {
+            duration: 400,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)'
         });
-    }, {
-        threshold: 0.1
+
+        animations.set(skillDetail, animation);
+
+        // 애니메이션 완료
+        animation.onfinish = function () {
+            if (animations.get(skillDetail) !== animation) return;
+
+            skillDetail.hidden = !isOpen;
+            animations.delete(skillDetail);
+
+            refreshAos();
+        };
+    }
+
+    // 클릭 이벤트
+    skillItems.forEach(function (item) {
+        const skillBtn = item.querySelector('.skillBtn');
+
+        if (!skillBtn) return;
+
+        skillBtn.addEventListener('click', function () {
+            const isOpen = item.classList.contains('active');
+
+            // 기존 활성화된 항목 닫기
+            skillItems.forEach(function (otherItem) {
+                if (item !== otherItem && otherItem.classList.contains('active')) {
+                    setSkillState(otherItem, false);
+                }
+            });
+
+            // 현재 항목 전환
+            setSkillState(item, !isOpen);
+        });
     });
-
-    elements.forEach(el => observer.observe(el));
 }
-
-document.addEventListener('DOMContentLoaded', initScrollReveal);

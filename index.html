@@ -7,11 +7,13 @@
         <title>윤혜미 | 포트폴리오 </title>
         <link rel="icon" href="images/common/favicon.png" type="image/x-icon">
         <!-- css 추가 -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
         <link rel="stylesheet" href="./css/reset.css">
         <link rel="stylesheet" href="./css/common.css">
         <link rel="stylesheet" href="./css/main.css">
-        
+
         <!-- script 추가 -->
+        <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
         <script src="./script/common.js"></script>
         <script src="./script/main.js"></script>
     </head>
@@ -59,67 +61,161 @@
             <!-- //01. main visual -->
 
             <!-- 02. 핵심 역량 -->
-            <section id="strength" class="reveal">
+            <section id="skills" class="skills">
                 <div class="inner">
-                    <div class="strengthHeader">
-                        <h2 class="sectionTitle strengthTitle">
-                            <span>01 / EXPERTISE</span>
-                            <span>Core Strengths<span class="point">.</span></span>
-                        </h2>
-                        <div class="strengthDescription">
-                            <p>
-                                실무 경험을 바탕으로 쌓아온<br>
-                                세 가지 핵심 역량을 소개합니다.
-                            </p>
-                        </div>
-                    </div>
-                    <ul class="strengthList">
-                        <li class="strengthItem">
-                            <span class="num">01</span>
-                            <h3>Responsive Publishing</h3>
-                            <p class="description">
-                                다양한 디바이스 환경에 맞춰
-                                유연하게 대응하는 반응형 UI를 구현합니다.
-                            </p>
+                    <h2 class="sectionTitle" data-aos="fade-up">
+                        <span class="point">SKILLS & TOOLS</span>
+                        <span>기술을 경험으로 연결합니다.</span>
+                    </h2>
 
-                            <div class="skillTags">
-                                <span>HTML5</span>
-                                <span>CSS3</span>
-                                <span>Media Query</span>
+                    <p class="sectionDesc" data-aos="fade-up" data-aos-delay="100">
+                        기술을 사용하는 것에서 나아가<br>
+                        사용자 경험과 운영 효율을 함께 고민합니다.
+                    </p>
+
+                    <ul class="skillList">
+                        <!-- Web Publishing -->
+                        <li class="active" data-aos="fade-up" data-aos-delay="0">
+                            <button type="button" class="skillBtn" aria-expanded="true" aria-controls="skill01">
+                                <span class="skillInfo">
+                                    <strong class="skillTitle">Web Publishing</strong>
+                                    <span class="skillDesc">디자인을 이해하고 코드로 완성합니다.</span>
+                                </span>
+                                <span class="skillTags">
+                                    <span>HTML5</span> <span>CSS3</span> <span>Responsive Web</span>
+                                </span>
+                                <span class="arrow" aria-hidden="true">↗</span>
+                            </button>
+
+                            <div id="skill01" class="skillDetail">
+                                <div class="detailInner">
+                                    <strong>주요 활용 경험</strong>
+                                    <ul class="detailList">
+                                        <li>시맨틱 마크업을 고려한 HTML 구조 설계</li>
+                                        <li>다양한 디바이스에 대응하는 반응형 웹 구현</li>
+                                        <li>공통 스타일 및 CSS 변수 활용으로 유지보수성 개선</li>
+                                    </ul>
+                                    <div class="relatedWork">
+                                        <strong>RELATED EXPERIENCE</strong>
+                                        <p>공통 스타일 설계 및 반응형 쇼핑몰 스킨 구축</p>
+                                    </div>
+                                </div>
                             </div>
                         </li>
 
-                        <li class="strengthItem">
-                            <span class="num">02</span>
+                        <!-- Interaction -->
+                        <li data-aos="fade-up" data-aos-delay="100">
+                            <button type="button" class="skillBtn" aria-expanded="false" aria-controls="skill02">
+                                <span class="skillInfo">
+                                    <strong class="skillTitle">Interaction</strong>
+                                    <span class="skillDesc">정적인 화면에 의미 있는 움직임을 더합니다.</span>
+                                </span>
+                                <span class="skillTags">
+                                    <span>JavaScript</span> <span>jQuery</span> <span>Swiper</span>
+                                </span>
+                                <span class="arrow" aria-hidden="true">↗</span>
+                            </button>
 
-                            <h3>JavaScript Interaction</h3>
-
-                            <p class="description">
-                                사용자 행동과 화면 상태를 고려해
-                                동적인 UI와 인터랙션을 구현합니다.
-                            </p>
-
-                            <div class="skillTags">
-                                <span>JavaScript</span>
-                                <span>jQuery</span>
-                                <span>Swiper</span>
+                            <div id="skill02" class="skillDetail" hidden>
+                                <div class="detailInner">
+                                    <strong>주요 활용 경험</strong>
+                                    <ul class="detailList">
+                                        <li>슬라이드, 탭, 아코디언 등 동적 UI 구현</li>
+                                        <li>스크롤 및 사용자 행동에 따른 인터랙션 구현</li>
+                                        <li>공통 스크립트 구성을 통한 코드 재사용</li>
+                                    </ul>
+                                    <div class="relatedWork">
+                                        <strong>RELATED EXPERIENCE</strong>
+                                        <p>동국제약 랭킹 탭, FITTURE 커밍순 타이머</p>
+                                    </div>
+                                </div>
                             </div>
                         </li>
 
-                        <li class="strengthItem">
-                            <span class="num">03</span>
+                        <!-- E-Commerce -->
+                        <li data-aos="fade-up" data-aos-delay="200">
+                            <button type="button" class="skillBtn" aria-expanded="false" aria-controls="skill03">
+                                <span class="skillInfo">
+                                    <strong class="skillTitle">E-Commerce</strong>
+                                    <span class="skillDesc">사용자와 운영자 모두를 고려합니다.</span>
+                                </span>
+                                <span class="skillTags">
+                                    <span>Cafe24</span> <span>고도몰</span> <span>MakeShop</span>
+                                </span>
+                                <span class="arrow" aria-hidden="true">↗</span>
+                            </button>
 
-                            <h3>E-commerce Customizing</h3>
+                            <div id="skill03" class="skillDetail" hidden>
+                                <div class="detailInner">
+                                    <strong>주요 활용 경험</strong>
+                                    <ul class="detailList">
+                                        <li>쇼핑몰 플랫폼별 구조 이해 및 커스터마이징</li>
+                                        <li>상품, 카테고리, 게시판 모듈 활용</li>
+                                        <li>관리자 편의성을 고려한 콘텐츠 관리 구조 구현</li>
+                                    </ul>
+                                    <div class="relatedWork">
+                                        <strong>RELATED EXPERIENCE</strong>
+                                        <p>동국제약, FITTURE, OVERTHE, SKINFOOD</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
 
-                            <p class="description">
-                                다양한 쇼핑몰 플랫폼의 구조를 이해하고,
-                                운영 환경에 맞는 UI와 기능을 개선합니다.
-                            </p>
+                        <!-- Design & Collaboration -->
+                        <li data-aos="fade-up" data-aos-delay="300">
+                            <button type="button" class="skillBtn" aria-expanded="false" aria-controls="skill04">
+                                <span class="skillInfo">
+                                    <strong class="skillTitle">Design & Collaboration</strong>
+                                    <span class="skillDesc">디자인의 의도를 이해하고 함께 완성합니다.</span>
+                                </span>
+                                <span class="skillTags">
+                                    <span>Figma</span> <span>Photoshop</span> <span>GitHub</span>
+                                </span>
+                                <span class="arrow" aria-hidden="true">↗</span>
+                            </button>
 
-                            <div class="skillTags">
-                                <span>Cafe24</span>
-                                <span>Godomall</span>
-                                <span>MakeShop</span>
+                            <div id="skill04" class="skillDetail" hidden>
+                                <div class="detailInner">
+                                    <strong>주요 활용 경험</strong>
+                                    <ul class="detailList">
+                                        <li>디자인 시안 분석 및 구현 방향 검토</li>
+                                        <li>기획자, 디자이너와의 협업 및 요구사항 조율</li>
+                                        <li>GitHub를 활용한 개인 프로젝트 버전 관리</li>
+                                    </ul>
+                                    <div class="relatedWork">
+                                        <strong>RELATED EXPERIENCE</strong>
+                                        <p>브랜드별 쇼핑몰 구축 및 리뉴얼</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+
+                        <!-- AI Workflow -->
+                        <li data-aos="fade-up" data-aos-delay="400">
+                            <button type="button" class="skillBtn" aria-expanded="false" aria-controls="skill05">
+                                <span class="skillInfo">
+                                    <strong class="skillTitle">AI Workflow</strong>
+                                    <span class="skillDesc">기술을 활용해 더 효율적인 방법을 찾습니다.</span>
+                                </span>
+                                <span class="skillTags">
+                                    <span>ChatGPT</span> <span>Claude</span> <span>Gemini</span>
+                                </span>
+                                <span class="arrow" aria-hidden="true">↗</span>
+                            </button>
+
+                            <div id="skill05" class="skillDetail" hidden>
+                                <div class="detailInner">
+                                    <strong>주요 활용 경험</strong>
+                                    <ul class="detailList">
+                                        <li>AI를 활용한 코드 검토 및 오류 분석</li>
+                                        <li>구현 아이디어 탐색 및 인터랙션 프로토타이핑</li>
+                                        <li>생성된 코드의 검토 및 수정 후 적용</li>
+                                    </ul>
+                                    <div class="relatedWork">
+                                        <strong>RELATED EXPERIENCE</strong>
+                                        <p>개인 포트폴리오 설계 및 인터랙션 구현</p>
+                                    </div>
+                                </div>
                             </div>
                         </li>
                     </ul>
@@ -130,69 +226,116 @@
             <!-- 03. SELECTED WORKS -->
             <section id="work" class="workSec">
                 <div class="inner">
-                    <h2 class="sectionTitle workTitle">
-                        <span>02 / WORK</span>
-                        <span>Selected Works<span class="point">.</span></span>
+                    <h2 class="sectionTitle workTitle" data-aos="fade-up">
+                        <span>SELECTED WORKS</span>
+                        <span>경험을 결과로 보여줍니다<span class="point">.</span></span>
                     </h2>
-                    <div class="workDescription">
+
+                    <div class="workDescription" data-aos="fade-up" data-aos-delay="100">
                         <p>
                             실무에서 경험한 다양한 프로젝트와<br>
                             직접 구현한 인터랙션을 소개합니다.
                         </p>
                     </div>
+
                     <div class="projectGrid">
-                        <!-- 프로젝트 01 -->
-                        <div class="projectCard reveal">
-                            <a href="#">
-                                <div class="imgBox"></div>
-                                <div class="projectInfo">
-                                    <div class="projectTitle">
-                                        <h3>CUSCO</h3>
-                                        <span>01</span>
-                                    </div>
-                                    <p>Responsive Web / JavaScript</p>
+
+                        <!-- 동국제약 -->
+                        <div class="projectCard" data-aos="fade-up">
+                            <a href="./project/dongkook.html">
+                                <div class="imgBox">
+                                    <img src="./images/project/dongkook.jpg" alt="동국제약 PC 및 모바일 작업 화면" loading="lazy">
                                 </div>
-                            </a>
-                        </div>
-                        <!-- 프로젝트 02 -->
-                        <div class="projectCard reveal">
-                            <a href="#">
-                                <div class="imgBox"></div>
+
                                 <div class="projectInfo">
                                     <div class="projectTitle">
                                         <h3>DONGKOOK</h3>
-                                        <span>02</span>
+                                        <span class="arrow" aria-hidden="true">↗</span>
                                     </div>
-                                    <p>E-commerce / UI Development</p>
+
+                                    <p class="projectDesc">쇼핑몰 구축 및 UI 커스터마이징</p>
+
+                                    <div class="projectTags">
+                                        <span class="platform">Cafe24</span>
+                                        <span>JavaScript</span>
+                                        <span>Responsive Web</span>
+                                    </div>
                                 </div>
                             </a>
                         </div>
-                        <!-- 프로젝트 03 -->
-                        <div class="projectCard reveal">
-                            <a href="#">
-                                <div class="imgBox"></div>
+
+                        <!-- FITTURE -->
+                        <div class="projectCard" data-aos="fade-up" data-aos-delay="200">
+                            <a href="./project/fitture.html">
+                                <div class="imgBox">
+                                    <img src="./images/project/fitture.jpg" alt="FITTURE PC 및 모바일 작업 화면" loading="lazy">
+                                </div>
+
                                 <div class="projectInfo">
                                     <div class="projectTitle">
                                         <h3>FITTURE</h3>
-                                        <span>03</span>
+                                        <span class="arrow" aria-hidden="true">↗</span>
                                     </div>
-                                    <p>Publishing / Responsive Web</p>
+
+                                    <p class="projectDesc">브랜드 쇼핑몰 PC · MO 퍼블리싱</p>
+
+                                    <div class="projectTags">
+                                        <span class="platform">고도몰</span>
+                                        <span>jQuery</span>
+                                        <span>Swiper</span>
+                                    </div>
                                 </div>
                             </a>
                         </div>
-                        <!-- 프로젝트 04 -->
-                        <div class="projectCard reveal">
-                            <a href="#">
-                                <div class="imgBox"></div>
+
+                        <!-- OVERTHE -->
+                        <div class="projectCard" data-aos="fade-up">
+                            <a href="./project/overthe.html">
+                                <div class="imgBox">
+                                    <img src="./images/project/overthe.jpg" alt="OVERTHE PC 및 모바일 작업 화면" loading="lazy">
+                                </div>
+
                                 <div class="projectInfo">
                                     <div class="projectTitle">
-                                        <h3>UI LAB</h3>
-                                        <span>04</span>
+                                        <h3>OVERTHE</h3>
+                                        <span class="arrow" aria-hidden="true">↗</span>
                                     </div>
-                                    <p>Vue / Interactive UI</p>
+
+                                    <p class="projectDesc">상품 상세페이지 및 동적 UI 구현</p>
+
+                                    <div class="projectTags">
+                                        <span class="platform">Cafe24</span>
+                                        <span>JavaScript</span>
+                                        <span>UI Interaction</span>
+                                    </div>
                                 </div>
                             </a>
                         </div>
+
+                        <!-- SKINFOOD -->
+                        <div class="projectCard" data-aos="fade-up" data-aos-delay="200">
+                            <a href="./project/skinfood.html">
+                                <div class="imgBox">
+                                    <img src="./images/project/skinfood.jpg" alt="SKINFOOD PC 및 모바일 작업 화면" loading="lazy">
+                                </div>
+
+                                <div class="projectInfo">
+                                    <div class="projectTitle">
+                                        <h3>SKINFOOD</h3>
+                                        <span class="arrow" aria-hidden="true">↗</span>
+                                    </div>
+
+                                    <p class="projectDesc">쇼핑몰 PC · MO 전면 퍼블리싱</p>
+
+                                    <div class="projectTags">
+                                        <span class="platform">MakeShop</span>
+                                        <span>HTML5</span>
+                                        <span>CSS3</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
                     </div>
                 </div>
             </section>
