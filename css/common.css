@@ -60,7 +60,8 @@ main > section:not(.mainVisual) { padding: var(--sectionGap) 0; border-top: 1px 
 #header { position: fixed; top: 0; left: 0; width: 100%; z-index: 100; background: var(--bg); border-bottom: 1px solid var(--line); }
 #header .headerInner { display: flex; align-items: center; gap: 40px; height: var(--headerHeight); }
 #header .logo { margin-right: auto; }
-#header .logo a { font-size: 22px; font-weight: 700; letter-spacing: -0.04em; }
+#header .logo a { display: inline-flex; align-items: baseline; gap: 4px; font-size: 22px; font-weight: 700; letter-spacing: -0.04em; }
+#header .logo .point { font-size: 14px; font-weight: 500; color: var(--point); }
 #header nav ul { display: flex; align-items: center; gap: 32px; }
 #header nav ul li a { font-size: 14px; font-weight: 500; transition: color 0.3s ease; }
 
@@ -166,7 +167,8 @@ button:focus-visible { outline: 2px solid var(--point); outline-offset: 4px; }
 
     /* header */
     #header .headerInner { gap: 10px; }
-    #header .logo a { font-size: 16px; }
+    #header .logo a { gap: 2px; font-size: 16px; }
+    #header .logo .point { font-size: 10px; }
     #header nav ul { gap: 12px; }
     #header nav ul li a { font-size: 11px; }
 
