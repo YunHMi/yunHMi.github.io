@@ -180,8 +180,7 @@
 
 /* Project Thumbnail */
 .project .thumb { position: relative; aspect-ratio: 5 / 4; overflow: hidden; border-radius: 10px; background: #eee; container-type: size; }
-
-.project .thumb img { position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: top; transform: translateY(0); transition: transform 5s ease; }
+.project .thumb img { position: absolute; top: 0; left: 0; display: block; width: 100%; height: auto; min-height: 100%; object-fit: cover; object-position: top; transform: translateY(0); transition: transform 1s ease; }
 
 /* Project Info */
 .project .project-info { padding: 24px 14px 18px; }
@@ -206,7 +205,10 @@
     .project .project-item > a:hover { border-color: var(--point, #f26b4a); }
     .project .project-item > a:hover .arrow { background: var(--project-text, var(--text, #222)); color: var(--project-bg, var(--bg, #fff)); transform: rotate(45deg); }
     @supports (height: 1cqh) {
-        .project .project-item > a:hover .thumb img { transform: translateY(calc(-100% + 100cqh)); transition: transform 5s linear; }
+        .project .project-item > a:hover .thumb img {
+            transform: translateY(max(calc(-100% + 100cqh), -180cqh));
+            transition: transform 5s linear;
+        }
     }
 }
 
