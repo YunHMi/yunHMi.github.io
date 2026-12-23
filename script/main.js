@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', function () {
     initYounSwiper();
     initSkillAccordion();
+    projectFilter();
 });
 
 
@@ -167,6 +168,68 @@ function initSkillAccordion() {
 
             // 현재 항목 전환
             setSkillState(item, !isOpen);
+        });
+    });
+}
+
+
+/* 프로젝트 카테고리 필터 */
+function projectFilter() {
+    const btns = document.querySelectorAll('.project-filter button');
+    const items = document.querySelectorAll('.project-list .project-item');
+    const countText = document.querySelector('.project-count');
+
+    if (!btns.length || !countText) return;
+
+    // 카드 위치 및 프로젝트 개수 설정
+    function projectOffset() {
+        let count = 0;
+
+        items.forEach(function (item) {
+            item.classList.remove('offset');
+
+            if (item.style.display !== 'none') {
+                if (count % 2 === 1) {
+                    item.classList.add('offset');
+                }
+
+                count++;
+            }
+        });
+
+        countText.textContent = '총 ' + count + '개';
+    }
+
+    // 초기 카드 위치 설정
+    projectOffset();
+
+    // 카테고리 클릭
+    btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const category = btn.dataset.filter;
+
+            // 버튼 활성화
+            btns.forEach(function (el) {
+                el.classList.remove('active');
+                el.setAttribute('aria-pressed', 'false');
+            });
+
+            btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
+
+            // 선택한 카테고리 노출
+            items.forEach(function (item) {
+                const itemCategory = item.dataset.category;
+
+                if (category === 'all' || category === itemCategory) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // 카드 위치 및 개수 재설정
+            projectOffset();
         });
     });
 }

@@ -223,123 +223,142 @@
             </section>
             <!-- //02. 핵심 역량 -->
 
-            <!-- 03. SELECTED WORKS -->
-            <section id="work" class="workSec">
-                <div class="inner">
-                    <h2 class="sectionTitle workTitle" data-aos="fade-up">
-                        <span>SELECTED WORKS</span>
-                        <span>경험을 결과로 보여줍니다<span class="point">.</span></span>
-                    </h2>
+            <!-- 03. PROJECT -->
+            <section id="project" class="project">
+                <div class="project-inner">
 
-                    <div class="workDescription" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-intro">
+                        <span class="eyebrow">SELECTED WORKS</span>
+                        <h2>
+                            경험을 결과로<br>
+                            보여줍니다<span class="point">.</span>
+                        </h2>
                         <p>
                             실무에서 경험한 다양한 프로젝트와<br>
                             직접 구현한 인터랙션을 소개합니다.
                         </p>
+
+                        <div class="project-filter">
+                            <button type="button" class="active" data-filter="all" aria-pressed="true">전체</button>
+                            <button type="button" data-filter="cafe24" aria-pressed="false">Cafe24</button>
+                            <button type="button" data-filter="godo" aria-pressed="false">고도몰</button>
+                            <button type="button" data-filter="makeshop" aria-pressed="false">MakeShop</button>
+                        </div>
+
+                        <p class="project-count" aria-live="polite">총 4개</p>
                     </div>
 
-                    <div class="projectGrid">
+                    <ul class="project-list">
 
                         <!-- 동국제약 -->
-                        <div class="projectCard" data-aos="fade-up">
-                            <a href="./project/dongkook.html">
-                                <div class="imgBox">
-                                    <img src="./images/project/dongkook.jpg" alt="동국제약 PC 및 모바일 작업 화면" loading="lazy">
+                        <li class="project-item" data-category="cafe24">
+                            <a href="#">
+                                <div class="thumb">
+                                    <img src="images/project/project_cate24_03.png" alt="동국제약 작업 화면">
                                 </div>
-
-                                <div class="projectInfo">
-                                    <div class="projectTitle">
+                                <div class="project-info">
+                                    <div class="project-title">
                                         <h3>DONGKOOK</h3>
-                                        <span class="arrow" aria-hidden="true">↗</span>
+                                        <span class="arrow">↗</span>
                                     </div>
-
-                                    <p class="projectDesc">쇼핑몰 구축 및 UI 커스터마이징</p>
-
-                                    <div class="projectTags">
-                                        <span class="platform">Cafe24</span>
-                                        <span>JavaScript</span>
-                                        <span>Responsive Web</span>
-                                    </div>
+                                    <p>쇼핑몰 구축 및 UI 커스터마이징</p>
+                                    <ul class="tags">
+                                        <li>Cafe24</li>
+                                        <li>JavaScript</li>
+                                        <li>Responsive Web</li>
+                                    </ul>
                                 </div>
                             </a>
-                        </div>
+                        </li>
 
                         <!-- FITTURE -->
-                        <div class="projectCard" data-aos="fade-up" data-aos-delay="200">
-                            <a href="./project/fitture.html">
-                                <div class="imgBox">
-                                    <img src="./images/project/fitture.jpg" alt="FITTURE PC 및 모바일 작업 화면" loading="lazy">
+                        <li class="project-item" data-category="godo">
+                            <a href="#">
+                                <div class="thumb">
+                                    <img src="images/fitture-main.webp" alt="FITTURE 작업 화면">
                                 </div>
-
-                                <div class="projectInfo">
-                                    <div class="projectTitle">
+                                <div class="project-info">
+                                    <div class="project-title">
                                         <h3>FITTURE</h3>
-                                        <span class="arrow" aria-hidden="true">↗</span>
+                                        <span class="arrow">↗</span>
                                     </div>
-
-                                    <p class="projectDesc">브랜드 쇼핑몰 PC · MO 퍼블리싱</p>
-
-                                    <div class="projectTags">
-                                        <span class="platform">고도몰</span>
-                                        <span>jQuery</span>
-                                        <span>Swiper</span>
-                                    </div>
+                                    <p>브랜드 쇼핑몰 PC · MO 퍼블리싱</p>
+                                    <ul class="tags">
+                                        <li>고도몰</li>
+                                        <li>jQuery</li>
+                                        <li>Swiper</li>
+                                    </ul>
                                 </div>
                             </a>
-                        </div>
+                        </li>
 
                         <!-- OVERTHE -->
-                        <div class="projectCard" data-aos="fade-up">
-                            <a href="./project/overthe.html">
-                                <div class="imgBox">
-                                    <img src="./images/project/overthe.jpg" alt="OVERTHE PC 및 모바일 작업 화면" loading="lazy">
+                        <li class="project-item" data-category="cafe24">
+                            <a href="#">
+                                <div class="thumb">
+                                    <img src="images/project/project_cate24_01.png" alt="OVERTHE 작업 화면">
                                 </div>
-
-                                <div class="projectInfo">
-                                    <div class="projectTitle">
+                                <div class="project-info">
+                                    <div class="project-title">
                                         <h3>OVERTHE</h3>
-                                        <span class="arrow" aria-hidden="true">↗</span>
+                                        <span class="arrow">↗</span>
                                     </div>
-
-                                    <p class="projectDesc">상품 상세페이지 및 동적 UI 구현</p>
-
-                                    <div class="projectTags">
-                                        <span class="platform">Cafe24</span>
-                                        <span>JavaScript</span>
-                                        <span>UI Interaction</span>
-                                    </div>
+                                    <p>상품 상세페이지 및 동적 UI 구현</p>
+                                    <ul class="tags">
+                                        <li>Cafe24</li>
+                                        <li>JavaScript</li>
+                                        <li>UI Interaction</li>
+                                    </ul>
                                 </div>
                             </a>
-                        </div>
+                        </li>
 
                         <!-- SKINFOOD -->
-                        <div class="projectCard" data-aos="fade-up" data-aos-delay="200">
-                            <a href="./project/skinfood.html">
-                                <div class="imgBox">
-                                    <img src="./images/project/skinfood.jpg" alt="SKINFOOD PC 및 모바일 작업 화면" loading="lazy">
+                        <li class="project-item" data-category="makeshop">
+                            <a href="#">
+                                <div class="thumb">
+                                    <img src="images/project/project_makeshop_01.png" alt="SKINFOOD 작업 화면">
                                 </div>
-
-                                <div class="projectInfo">
-                                    <div class="projectTitle">
+                                <div class="project-info">
+                                    <div class="project-title">
                                         <h3>SKINFOOD</h3>
-                                        <span class="arrow" aria-hidden="true">↗</span>
+                                        <span class="arrow">↗</span>
                                     </div>
-
-                                    <p class="projectDesc">쇼핑몰 PC · MO 전면 퍼블리싱</p>
-
-                                    <div class="projectTags">
-                                        <span class="platform">MakeShop</span>
-                                        <span>HTML5</span>
-                                        <span>CSS3</span>
-                                    </div>
+                                    <p>쇼핑몰 PC · MO 전면 퍼블리싱</p>
+                                    <ul class="tags">
+                                        <li>MakeShop</li>
+                                        <li>HTML5</li>
+                                        <li>CSS3</li>
+                                    </ul>
                                 </div>
                             </a>
-                        </div>
+                        </li>
 
-                    </div>
+                        <!-- fordimove -->
+                        <li class="project-item" data-category="makeshop">
+                            <a href="https://www.fordi.co.kr/">
+                                <div class="thumb">
+                                    <img src="images/project/project_makeshop_02.png" alt="SKINFOOD 작업 화면">
+                                </div>
+                                <div class="project-info">
+                                    <div class="project-title">
+                                        <h3>fordimove</h3>
+                                        <span class="arrow">↗</span>
+                                    </div>
+                                    <p>쇼핑몰 PC · MO 전면 퍼블리싱</p>
+                                    <ul class="tags">
+                                        <li>MakeShop</li>
+                                        <li>HTML5</li>
+                                        <li>CSS3</li>
+                                    </ul>
+                                </div>
+                            </a>
+                        </li>
+
+                    </ul>
                 </div>
             </section>
-            <!-- //03. SELECTED WORKS -->
+            <!-- //03. PROJECT -->
 
             <!-- 04. ABOUT -->
             <section id="about" class="aboutSec">
